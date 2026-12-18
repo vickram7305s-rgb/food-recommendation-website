@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mood_to_food_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./mood_to_food.db
+      - JWT_SECRET=mood_to_food_super_secret_key_2026
+      - NODE_ENV=development
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mood_to_food_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
